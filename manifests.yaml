@@ -62,6 +62,10 @@ spec:
             name: svc-stable
             port:
               number: 80
+  tls:
+    - hosts:
+        - "prod.oct.akpdemoapps.link"
+      secretName: tls-secret
 ---
 # Source: apps-template/templates/analysis.yaml
 apiVersion: argoproj.io/v1alpha1
@@ -121,13 +125,13 @@ spec:
         app: "sedemo-app-oct-app"
     spec:
       containers:
-        - image: "ghcr.io/akuity/sedemo-app-oct:3"
+        - image: "ghcr.io/akuity/sedemo-app-oct:2"
           name: "sedemo-app-oct-app"
           ports:
             - containerPort: 80
           env:
             - name: SEMVER
-              value: "3"
+              value: "2"
             - name: STAGE
               value: prod
             - name: NAMESPACE
